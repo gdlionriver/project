@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>《魔鬼的計謀 3》流配地文字（Exile Script）完整解碼教學</title>
+  <style>
+    :root {
+      --bg: #0f1117;
+      --card: #181c26;
+      --card-hover: #202533;
+      --border: #2c3345;
+      --gold: #d4af37;
+      --gold-dim: #9c7f22;
+      --text: #e6e8ef;
+      --muted: #9aa3b8;
+      --accent: #4f8ef7;
+      --success: #34c759;
+      --danger: #ff453a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: linear-gradient(180deg, #1a1f2e 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 3rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+    header .badge {
+      display: inline-block;
+      padding: 0.25rem 0.75rem;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 999px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 0.8rem;
+    }
+    header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    header p {
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(15, 17, 23, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.75rem 1rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    nav a:hover {
+      background: var(--card);
+      color: var(--gold);
+    }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 4rem;
+    }
+    section {
+      margin-bottom: 3.5rem;
+      scroll-margin-top: 4.5rem;
+    }
+    h2 {
+      font-size: 1.5rem;
+      color: var(--gold);
+      border-left: 4px solid var(--gold);
+      padding-left: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    h3 {
+      font-size: 1.15rem;
+      color: #fff;
+      margin-bottom: 0.6rem;
+    }
+    p { margin-bottom: 1rem; color: var(--text); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.25rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--gold-dim);
+    }
+    .glyph-box {
+      width: 72px;
+      height: 72px;
+      margin: 0 auto 0.75rem;
+      background: #11141c;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glyph-box svg {
+      width: 48px;
+      height: 48px;
+      stroke: var(--gold);
+      fill: none;
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .card-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+    .card-sub {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+    }
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .rule-table th, .rule-table td {
+      padding: 0.9rem 1rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    .rule-table th {
+      background: #1f2433;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .tag {
+      display: inline-block;
+      padding: 0.15rem 0.5rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--gold);
+      border: 1px solid var(--gold-dim);
+    }
+    /* Interactive Builder */
+    .builder-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.5rem;
+    }
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+    select, button {
+      width: 100%;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #11141c;
+      color: #fff;
+      font-size: 1rem;
+    }
+    button {
+      background: var(--gold);
+      color: #111;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      transition: 0.2s;
+    }
+    button:hover { background: #e5c14b; }
+    .preview-stage {
+      background: #0b0d12;
+      border: 1px dashed var(--gold-dim);
+      border-radius: 12px;
+      padding: 2rem 1rem;
+      text-align: center;
+    }
+    .preview-svg {
+      width: 140px;
+      height: 140px;
+      margin: 0 auto 1rem;
+    }
+    .preview-meaning {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--gold);
+    }
+    .preview-explain {
+      font-size: 0.95rem;
+      color: var(--muted);
+      margin-top: 0.35rem;
+    }
+    /* Quiz */
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+    .quiz-btn {
+      background: #1f2433;
+      color: #fff;
+      border: 1px solid var(--border);
+      font-weight: 500;
+    }
+    .quiz-btn:hover {
+      background: #2a3146;
+      border-color: var(--gold);
+    }
+    .feedback {
+      margin-top: 1rem;
+      font-weight: 600;
+      min-height: 1.5rem;
+    }
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="badge">THE DEVIL'S PLAN 3 · 粉絲整理攻略</div>
+  <h1>流配地文字（Exile Script）完整解碼教學</h1>
+  <p>從基礎象形詞根、詞性修飾符號（點與線）、顏色與方位，到雙語磚塊對照法則，帶你系統化看懂《魔鬼的計謀 3》流配地的神秘語言。</p>
+</header>
+
+<nav>
+  <a href="#overview">1. 語言結構總覽</a>
+  <a href="#roots">2. 核心詞根字典</a>
+  <a href="#modifiers">3. 詞性與修飾符</a>
+  <a href="#syntax">4. 語序與數字系統</a>
+  <a href="#simulator">5. 互動造字模擬器</a>
+  <a href="#quiz">6. 解碼小測驗</a>
+</nav>
+
+<main>
+  <!-- 1. 總覽 -->
+  <section id="overview">
+    <h2>1. 語言結構總覽：它是如何運作的？</h2>
+    <div class="card">
+      <p>在《魔鬼的計謀 3》的流配地（Exile Zone）中，牆面與石磚上刻滿了看似象形文字的符號。這套語言並非隨機塗鴉，而是一套<strong>「詞根（Root）＋ 詞性標記（Modifier）」</strong>的邏輯組合文字：</p>
+      <ul style="padding-left: 1.4rem; color: var(--text);">
+        <li><strong>中央主圖形（詞根）</strong>：決定這個字的核心概念（例如：人、門、太陽、鑰匙、眼睛、水、火等）。</li>
+        <li><strong>外圍點與線（詞性／狀態標記）</strong>：加在詞根上方、下方或兩側的小圓點與短線，用來區分<strong>名詞、動詞、形容詞、否定或複數</strong>。</li>
+        <li><strong>奇偶列雙語對照（Zone 2 關鍵）</strong>：在進階解謎中，石磚會分成<strong>奇數列（語法與詞性標記）</strong>與<strong>偶數列（核心詞根）</strong>，讓流配地文字與韓文規則句產生一對一的精準翻譯。</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2. 核心詞根 -->
+  <section id="roots">
+    <h2>2. 核心象形詞根字典（概念示意）</h2>
+    <p>解碼第一步是先認出中央「不變的幾何骨架」。以下整理流配地最常出現的基礎概念詞根：</p>
+    <div class="grid" id="rootGrid"></div>
+  </section>
+
+  <!-- 3. 詞性與修飾符 -->
+  <section id="modifiers">
+    <h2>3. 詞性與狀態修飾規則（點與線）</h2>
+    <p>同一個圖形加上不同的外圍符號，詞性與語意就會改變。解題時請務必觀察主圖形<strong>正上方與正下方</strong>的細節：</p>
+    <table class="rule-table">
+      <thead>
+        <tr>
+          <th>修飾位置與符號</th>
+          <th>語法功能</th>
+          <th>轉換範例（以「火 / 光」為詞根）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tag">無附加符號</span></td>
+          <td>基礎名詞（Noun）</td>
+          <td>火、光源</td>
+        </tr>
+        <tr>
+          <td><span class="tag">上方 1 個圓點 (•)</span></td>
+          <td>動詞 / 動作（Verb）</td>
+          <td>點燃、照亮</td>
+        </tr>
+        <tr>
+          <td><span class="tag">下方 1 條橫線 (—)</span></td>
+          <td>形容詞 / 狀態（Adjective）</td>
+          <td>明亮的、炙熱的</td>
+        </tr>
+        <tr>
+          <td><span class="tag">左右對稱雙點 (• •)</span></td>
+          <td>複數 / 群體（Plural）</td>
+          <td>多團火焰、眾人（若詞根為「人」）</td>
+        </tr>
+        <tr>
+          <td><span class="tag">外加斜線 / 叉號 (✕)</span></td>
+          <td>否定 / 禁止（Negation）</td>
+          <td>熄滅、不可點燃、禁止進入</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 4. 語序與數字 -->
+  <section id="syntax">
+    <h2>4. 句子語序與數字系統</h2>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+      <div class="card">
+        <h3>SVO 語序（主詞 → 動詞 → 受詞）</h3>
+        <p style="color: var(--muted);">流配地文字的語序接近英文（SVO），而非韓文的 SOV。解讀長句時，請從左到右依序拆解：</p>
+        <p><strong>[人 (名詞)] ＋ [開啟 (動詞•)] ＋ [門 (名詞)]</strong><br>＝「玩家打開門」</p>
+      </div>
+      <div class="card">
+        <h3>進位與點線數字表示法</h3>
+        <p style="color: var(--muted);">牆壁與機關上的數字採用「點＝1、橫槓＝5」的五進位組合（類似馬雅數字）：</p>
+        <p><strong>• • •</strong> ＝ 3<br><strong>—</strong> ＝ 5<br><strong>— ＋ • •</strong> ＝ 7（如 7×7 魔方陣線索）</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 互動造字模擬器 -->
+  <section id="simulator">
+    <h2>5. 互動造字與翻譯模擬器</h2>
+    <p>選擇一個「核心詞根」與「詞性修飾符」，即時觀察流配地文字的組合變化與中文譯義：</p>
+    <div class="builder-panel">
+      <div class="controls">
+        <div>
+          <label for="rootSelect">選擇核心詞根（Root）</label>
+          <select id="rootSelect"></select>
+        </div>
+        <div>
+          <label for="modSelect">選擇詞性修飾符（Modifier）</label>
+          <select id="modSelect">
+            <option value="noun">無符號（基礎名詞）</option>
+            <option value="verb">上方單點 •（動詞 / 動作）</option>
+            <option value="adj">下方橫線 —（形容詞 / 狀態）</option>
